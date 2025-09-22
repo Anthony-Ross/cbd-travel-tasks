@@ -1,0 +1,37 @@
+<mat-selection-list #list>
+  <div class="list-item" *ngFor="let task of tasks$ | async; trackBy: trackById">
+    <a [routerLink]="['/task', task.id]" class="item">{{ task.description }}</a>
+    <mat-checkbox [disabled]="true" [checked]="task.isCompleted"></mat-checkbox>
+  </div>
+</mat-selection-list>
+
+<p>
+ Tasks completed: {{list.selectedOptions.selected.length}}
+</p>
+
+<div class="form">
+    <h3>Agregar tarea</h3>
+
+    <div class="form-fields">
+
+        <form class="" [formGroup]="taskForm">
+            <mat-form-field class="task" appearance="outline">
+                <mat-label>Task</mat-label>
+                <input matInput formControlName="description" placeholder="Ex. Do the homework..." value="">
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+                <mat-label>Date</mat-label>
+                <input matInput formControlName="date" [matDatepicker]="picker">
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            
+        </form>
+        
+        <div class="button">
+            <button matButton="outlined" (click)="addTask()">Add Task</button>
+        </div>
+    </div>
+</div>
